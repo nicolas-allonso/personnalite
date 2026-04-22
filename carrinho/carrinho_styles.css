@@ -1,0 +1,242 @@
+/*
+ * CSS do Carrinho - Design Unificado com Amarelo Predominante e Sombra Acentuada
+ * Paleta de Cores: Amarelo (#d3af37), Branco (#ffffff), Cinza Escuro (#333333)
+ * Tipografia: 'Arial', sans-serif
+ */
+
+/* Variáveis CSS */
+:root {
+    --primary-color: #d3af37; /* Amarelo/Dourado - Cor Predominante */
+    --secondary-color: #333333; /* Cinza Escuro - Cor de Texto/Destaque Secundário */
+    --background-light: #f8f8f8;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --font-family-main: 'Arial', sans-serif;
+    --box-shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --box-shadow-accent: 0 8px 16px rgba(0, 0, 0, 0.25); /* Sombra Acentuada */
+    --transition-speed: 0.2s;
+}
+
+body {
+    font-family: var(--font-family-main);
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* --- Header/Navegação (Consistente com Loja) --- */
+.header_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--primary-color); /* Fundo Amarelo */
+    color: var(--secondary-color); /* Texto em Cinza Escuro */
+    box-shadow: var(--box-shadow-subtle);
+}
+
+.loja_left_div, .loja_perfil_div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.header_title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--secondary-color); /* Título em Cinza Escuro */
+}
+
+/* Estilo dos Botões do Header */
+.menu_button_profile, .loja_return_button {
+    background-color: var(--secondary-color); /* Fundo Cinza Escuro */
+    border: none;
+    color: var(--text-light);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), opacity var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.menu_button_profile:hover, .loja_return_button:hover {
+    background-color: #555555; /* Cinza um pouco mais claro no hover */
+    opacity: 0.9;
+}
+
+/* --- Corpo Principal --- */
+.body_div {
+    padding: 20px 5%;
+}
+
+.carrinho_container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow-accent); /* Sombra Acentuada */
+}
+
+/* --- Item do Carrinho --- */
+.carrinho_item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    gap: 15px;
+}
+
+.carrinho_item:last-child {
+    border-bottom: none;
+}
+
+
+
+.item_detalhes {
+    flex-grow: 1;
+}
+
+.item_nome {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 0 0 5px 0;
+    color: var(--secondary-color);
+}
+
+.item_preco, .item_quantidade {
+    font-size: 0.9em;
+    color: #666;
+    margin: 3px 0;
+}
+
+.item_subtotal {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--primary-color); /* Subtotal em Amarelo */
+    margin-left: 20px;
+    min-width: 100px; /* Para manter o alinhamento */
+    text-align: right;
+}
+
+.remover_button {
+    background-color: #dc3545; /* Vermelho para remoção */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition-speed);
+    font-size: 0.9em;
+}
+
+.remover_button:hover {
+    background-color: #c82333;
+}
+
+/* --- Total e Checkout --- */
+.carrinho_total {
+    text-align: right;
+    font-size: 1.6em;
+    font-weight: bold;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid var(--primary-color); /* Linha divisória amarela */
+    color: var(--secondary-color);
+}
+
+.checkout_button {
+	    display: block;
+	    width: 90%; /* Reduzir a largura para centralizar melhor */
+	    padding: 15px;
+	    background-color: var(--primary-color); /* Botão de Checkout Amarelo */
+	    color: var(--secondary-color);
+	    text-align: center;
+	    text-decoration: none;
+	    border-radius: 5px;
+	    margin: 20px auto 0 auto; /* Centralizar horizontalmente */
+	    font-size: 1.2em;
+	    font-weight: bold;
+	    transition: background-color var(--transition-speed), color var(--transition-speed);
+	}
+
+.checkout_button:hover {
+    background-color: #e0c25a;
+    color: var(--secondary-color);
+}
+
+.carrinho_vazio_mensagem {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 1.2em;
+    color: #666;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow-subtle);
+    background-color: #fff;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .header_div {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 5%;
+    }
+
+    .loja_left_div, .loja_perfil_div {
+        width: 100%;
+        justify-content: space-around;
+        gap: 5px;
+    }
+
+    .header_title {
+        font-size: 22px;
+    }
+
+    .menu_button_profile, .loja_return_button {
+        padding: 6px 10px;
+        font-size: 11px;
+        flex-grow: 1;
+        justify-content: center;
+    }
+
+    .carrinho_container {
+        padding: 15px;
+    }
+
+    .carrinho_item {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+
+
+    .item_detalhes {
+        flex-basis: 100%;
+        margin-top: 10px;
+    }
+
+    .item_subtotal {
+        flex-basis: 50%;
+        text-align: left;
+        margin-left: 0;
+    }
+
+    .remover_button {
+        flex-basis: 40%;
+        text-align: center;
+    }
+
+    .carrinho_total {
+        font-size: 1.4em;
+    }
+}

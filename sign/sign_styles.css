@@ -1,0 +1,107 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; 
+    height: 100%;     
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f6f5f2;
+}
+
+.father_div {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.sign_title {
+    background-color: #d3b75a;
+    color: #111;
+    font-size: 2rem;
+    padding: 10px 30px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sign_div {
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 14px;
+    width: 90%;
+    max-width: 400px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+
+.sign_form {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+input {
+    width: 100%;
+    max-width: 300px;
+    height: 35px;
+    padding: 0 10px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.new_account_button {
+    width: 100%;
+    max-width: 250px;
+    height: 40px;
+    color: black;
+    background-color: #d3b75a;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.new_account_button:hover {
+    transform: scale(1.05);
+    color: #d3b75a;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+[class$=link] {
+    color: #333;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+[class$=link]:hover {
+    transform: scale(1.05);
+    color: black;
+}
+
+@media (max-height: 600px), (max-width: 400px) {
+    body {
+        overflow-y: auto;
+    }
+    
+    .father_div {
+        height: auto;
+        padding: 40px 20px;
+    }
+}

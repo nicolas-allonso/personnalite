@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Cadastro Personnalité</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="sign_styles.css">
+    </head>
+    <body>
+
+    <div class="father_div">
+
+        <h1 class="sign_title">Cadastro</h1>
+
+        <div class="sign_div">
+            <p><strong>Criar uma nova conta</strong></p>
+            <form action="/sign/sign_data.php" class="sign_form" method="POST">
+                <input type="text" name="sign_username" placeholder="Nome de usuário" required>
+                <input type="password" name="sign_password" placeholder="Senha" required>
+                <input type="email" name="sign_email" placeholder="Email" required>
+                <p style="text-align: center"><strong>Data de nascimento</strong></p>
+                <input type="date" name="sign_birthday" required>
+
+                 <div id="error_message" style="color: red; text-align: center; margin: 10px;"></div>
+
+                <button class="new_account_button" type="submit"><strong>Cadastrar nova conta</strong></button>
+            </form>
+            
+            <a class="login_link" href="../login/login.html">Já possui uma conta cadastrada?</a>
+            <a class="menu_link" href="../menu/menu.php">Voltar ao menu</a>
+        </div>
+
+    </div>
+
+    <script src="sign_backend.js"></script>
+
+    </body>
+</html>

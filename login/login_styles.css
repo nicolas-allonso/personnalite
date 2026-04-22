@@ -1,0 +1,104 @@
+:root{
+  --accent: #d3b75a;
+  --bg: #f6f5f2;
+  --border: rgba(0,0,0,0.25);
+}
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:var(--bg);
+}
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:95vh;
+}
+.brand{
+  background:var(--accent);
+  color:#111;
+  padding:12px 26px;
+  border-radius:10px;
+  font-size:32px;
+  margin-bottom:16px;
+  text-align:center;
+  width:300px;
+}
+.card{
+  width:330px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 5px 14px rgba(0,0,0,0.08);
+}
+.card h2{
+  margin:0 0 14px 0;
+  text-align:center;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:12px;
+}
+.field span{
+  font-size:13px;
+  margin-bottom:5px;
+  color:#333;
+}
+input[type="email"],input[type="password"]{
+  height:36px;
+  padding:0 10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.2);
+}
+.options{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  font-size:13px;
+}
+.remember input{
+  margin-right:4px;
+}
+
+.forgot{
+  text-decoration:none;color:#333;
+}
+
+.btn{
+  background:var(--accent);
+  border:none;
+  width: 100%;
+  padding:9px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  background-color: black;
+  color: #d3af37;
+}
+
+.create{
+  text-align:center;
+  margin-top:12px;
+  font-size:14px;
+}
+.create a{
+  color:#333;
+  text-decoration:none;
+}
+#message{
+  margin-top:8px;
+  text-align:center;
+  color:#b22;
+  font-size:14px;
+}

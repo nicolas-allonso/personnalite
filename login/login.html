@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar no Personnalité</title>
+  <link rel="stylesheet" href="login_styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="brand">Login</header>
+
+    <section class="card">
+      <h2>Entrar na sua conta</h2>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="seu@email.com" required>
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </label>
+
+        <div class="options">
+          <label class="remember">
+            <input type="checkbox" name="remember"> Lembrar-me
+          </label>
+          <a href="#" class="forgot">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" class="btn">Entrar</button>
+
+        <p class="create">Não tem conta? <a href="../sign/sign.html">Cadastre-se</a></p>
+        <div id="message"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="login_script.js"></script>
+</body>
+</html>

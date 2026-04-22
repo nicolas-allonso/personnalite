@@ -1,0 +1,536 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, white, #d3b75a);
+}
+
+.father_div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 95vh;
+  gap: 10px;
+}
+
+/* SEÇÃO QUE SE REFERE AO TOPO DA PÁGINA, CONTENDO NOME DE USUÁRIO E FOTO DE PERFIL*/
+
+.perfil_topo {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: solid;
+  border-width: 3px;
+  border-color: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  width: 40%;
+  height: 20%;
+}
+
+.perfil_img {
+  width: 18%;
+  height: 80%;
+  border-radius: 50%;
+  margin: 5%;
+}
+
+.username {
+  font-size: 36px;
+}
+
+/* SEÇÃO REFERENTE A PARTE DE BAIXO DA PÁGINA DE PERFIL (BOTÕES E CONTEÚDO) */
+
+.perfil_bot {
+  display: flex;
+  flex-direction: row;
+  width: 40%;
+  height: 60%;
+}
+
+/* SEÇÃO QUE SE REFERE AOS BOTÕES NA <div> QUE DISPONIBILIZA OS BOTÕES */
+
+.perfil_opt {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 20%;
+  flex-shrink: 0;
+  border: solid;
+  border-width: 3px;
+  border-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+}
+
+.opt_button {
+  width: 90%;
+  height: 8%;
+  font-size: 14px;
+  background-color: white;
+  border: solid;
+  border-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border-width: 2px;
+  transition: all 0.4s ease;
+}
+
+.opt_button:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  color: white;
+  background-color: rgb(211, 175, 55);
+  border-color: transparent;
+}
+
+.exclude_button {
+  width: 90%;
+  height: 8%;
+  font-size: 14px;
+  color: red;
+  background-color: white;
+  border: solid;
+  border-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border-width: 2px;
+  transition: all 0.4s ease;
+}
+
+.exclude_button:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  background-color: red;
+  color: white;
+  border-color: transparent;
+}
+
+/* SEÇÃO QUE SE REFERE AOS CONTEÚDOS MOSTRADOS NA <div> QUE MOSTRA AS INFORMAÇÕES */
+
+.perfil_show {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  text-align: center;
+  width: 78%;
+  flex-shrink: 0;
+  margin-left: 2%;
+  border: solid;
+  border-width: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+}
+
+.show_text, .show_img {
+  opacity: 0.5;
+}
+
+.show_img {
+  width: 55%;
+  height: 60%;
+}
+
+.perfil_section {
+  display: none;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+}
+
+.perfil_section.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CONFIGURAÇÃO DAS DIFERENTES SEÇÕES REFERENTES AOS BOTÕES */
+
+/* SEÇÃO "Meu Perfil" */
+
+#myprofile_section {
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-left: 10%;
+}
+
+.campo_top {
+  font-size: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: row;
+  background-color: transparent;
+  border: solid;
+  width: 50%;
+  height: 3%;
+  font-size: 14px;
+  padding: 7px 7px;
+  border-width: 2px;
+  border-color: rgba(0,0,0,0.2);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.stats_container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 10px 15px;
+  background: white;
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat_item {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: #444;
+  transition: transform 0.3s ease;
+}
+
+.stat_item:hover {
+  transform: scale(1.08);
+}
+
+.stat_item i {
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+.stat_item.like i {
+  color: #e63946;
+}
+
+.stat_item.repost i {
+  color: #1d4ed8;
+}
+
+/* SEÇÃO "Projetos" */
+
+#project_section {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+  scroll-behavior: smooth;
+}
+
+.form_projeto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 80%;
+  margin-top: 10px;
+}
+
+/* SEÇÃO "Post" */
+
+#post_section {
+  justify-content: flex-start;
+  align-items: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.post_div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  gap: 20px;
+  width: 90%;
+  max-height: 90%;
+}
+
+.actual_post {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  gap: 20px;
+  width: 90%;
+  max-width: 700px;
+  margin-bottom: 20px;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  transition: all 0.4s ease;
+}
+
+.actual_post:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  border-color: transparent;
+}
+
+.actual_post header {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.actual_post p {
+  margin: 10px 0;
+  color: #444;
+  line-height: 1.4;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.actual_post .data_post {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: #777;
+  margin-top: 8px;
+}
+
+.like_button, .repost_button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.like_button {
+  color: #e63946;
+}
+
+.repost_button {
+  color: #1d4ed8;
+}
+
+.like_button i, .repost_button i {
+  margin-right: 4px;
+}
+
+/* SEÇÃO "Carteira" */
+
+.wallet_container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #fff;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-top: 20px;
+    width: 60%;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wallet_container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.wallet_container i {
+    font-size: 2em;
+    color: #d3af37;
+}
+
+.wallet_value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form_wallet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 300px;
+  max-width: 70%;
+  margin-top: 30px;
+  gap: 25px;
+}
+
+.form_wallet input {
+  border: solid;
+  border-width: 1px;
+  box-shadow:rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 5px;
+  font-size: 14px;
+  color: #444;
+  transition: all 0.3s ease;
+}
+
+.insert_button {
+  width: 50%;
+  height: 30px;
+  font-size: 14px;
+  color: white;
+  background-color:#d3b75a;
+  border: none;
+  border-radius: 8px;
+  box-shadow:rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+}
+
+.insert_button:hover {
+  transform: scale(1.05);
+  background-color:#d3af37;
+}
+
+/* SEÇÃO "Deslogar" */
+
+.unlog_text {
+  font-size: 16px;
+  margin: 16px;
+}
+
+.unlog_img {
+  width: 55%;
+  height: 60%;
+}
+
+.true_unlog_button {
+  width: 20%;
+  height: 6%;
+  font-size: 14px;
+  color: white;
+  background-color: red;
+  border: none;
+  border-radius: 8px;
+  box-shadow:rgba(0, 0, 0, 0.8);
+  transition: all 0.4s ease;
+}
+
+.true_unlog_button:hover {
+  transform: scale(1.08);
+  background-color: darkred;
+}
+
+/* SEÇÃO de exclusão da conta */
+
+.exclude_text {
+  font-size: 16px;
+  margin: 20px;
+}
+
+.false_exclude_button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: red;
+  color: white;
+  transition: all 0.4s ease;
+}
+
+.false_exclude_button:hover {
+  transform: scale(1.08);
+  background-color: darkred;
+}
+
+.final_warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+.final_warning.true {
+  display: flex;
+}
+
+.final_warning_content {
+  background-color: white;
+  color: black;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.x_button {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+
+.x_button:hover {
+  color: red;
+}
+
+.final_warning_content p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.warning_buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.cancel_button, .confirm_button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.cancel_button {
+  background-color: #ccc;
+  color: black;
+}
+
+.cancel_button:hover {
+  transform: scale(1.08);
+  background-color: #bbb;
+}
+
+.confirm_button {
+  background-color: red;
+  color: white;
+}
+
+.confirm_button:hover {
+  transform: scale(1.08);
+  background-color: darkred;
+}
